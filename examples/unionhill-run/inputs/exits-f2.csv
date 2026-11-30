@@ -1,0 +1,5 @@
+sign_id,type,x_pt,y_pt,room_id,reason
+X-01,XA,825.0,1481.2,200,stair A door from corridor 200
+X-02,XA,1687.5,1481.2,200,stair B door from corridor 200
+X-03,XB,931.2,1462.5,207,corridor 207/200 turn
+X-04,XB,1262.5,1481.2,200,"corridor 200 mid-point, two directions"

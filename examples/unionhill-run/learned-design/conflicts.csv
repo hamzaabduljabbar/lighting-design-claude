@@ -1,0 +1,18 @@
+room_id,topic,owner_rule,learned_rule,textbook_procedure,chosen,why
+202,illuminance,,1 LG72 = 23.6 fc,"4 T24 for 40 fc (IES, lumen method)",1 LG72 (learned),engineer style kept; differs from IES target - review
+200,emergency,,2 EM,>= 3 EM for 1 fc avg (NFPA 101 7.9),3 EM,life safety minimum beats learned share
+205,illuminance,,3 LG48 = 32.8 fc,"3 T22 for 15 fc (IES, lumen method)",3 LG48 (learned),engineer style kept; differs from IES target - review
+203,illuminance,,3 LG48 = 32.8 fc,"3 T22 for 15 fc (IES, lumen method)",3 LG48 (learned),engineer style kept; differs from IES target - review
+201,illuminance,,1 LG48 = 28.6 fc,"1 T22 for 15 fc (IES, lumen method)",1 LG48 (learned),engineer style kept; differs from IES target - review
+204,illuminance,,2 LG48 = 28.3 fc,"2 T22 for 15 fc (IES, lumen method)",2 LG48 (learned),engineer style kept; differs from IES target - review
+212B,illuminance,,1 LG48 = 29.9 fc,"1 T22 for 15 fc (IES, lumen method)",1 LG48 (learned),engineer style kept; differs from IES target - review
+213B,illuminance,,1 LG48 = 29.9 fc,"1 T22 for 15 fc (IES, lumen method)",1 LG48 (learned),engineer style kept; differs from IES target - review
+214A,illuminance,,1 LG48 = 35.8 fc,"1 T22 for 15 fc (IES, lumen method)",1 LG48 (learned),engineer style kept; differs from IES target - review
+215A,illuminance,,1 LG48 = 29.9 fc,"1 T22 for 15 fc (IES, lumen method)",1 LG48 (learned),engineer style kept; differs from IES target - review
+204A,illuminance,,1 L4 = 41.6 fc,"1 S2 for 15 fc (IES, lumen method)",1 L4 (learned),engineer style kept; differs from IES target - review
+216,illuminance,,1 L4 = 58.2 fc,"1 S2 for 15 fc (IES, lumen method)",1 L4 (learned),engineer style kept; differs from IES target - review
+208C,illuminance,,1 L4 = 29.1 fc,"2 S2 for 15 fc (IES, lumen method)",1 L4 (learned),engineer style kept; differs from IES target - review
+206,illuminance,,1 L4 = 40.4 fc,"1 S2 for 15 fc (IES, lumen method)",1 L4 (learned),engineer style kept; differs from IES target - review
+208A,illuminance,,1 L4 = 48.5 fc,"1 S2 for 15 fc (IES, lumen method)",1 L4 (learned),engineer style kept; differs from IES target - review
+STA,illuminance,,2 SL1 = 21.5 fc,"3 W4 for 10 fc (IES, lumen method)",2 SL1 (learned),engineer style kept; differs from IES target - review
+STB,illuminance,,2 SL1 = 23.0 fc,"3 W4 for 10 fc (IES, lumen method)",2 SL1 (learned),engineer style kept; differs from IES target - review

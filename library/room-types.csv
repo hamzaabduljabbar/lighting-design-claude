@@ -1,0 +1,14 @@
+category,aliases,ashrae_901_2013_lpd,ies_fc,textbook_fixture,egress,em_rule_textbook
+classroom,classroom|lecture|training|seminar|learning,1.24,40,LP,N,1 if <500 sf else 2
+lab,lab|laboratory|science,1.43,50,T24,N,2
+office,office|workroom|work room|staff|admin|reception,1.11,40,T24,N,0
+conference,conference|meeting,1.23,35,T24,N,0
+library,library|media|reading,1.06,40,T24,N,2
+corridor,corridor|hall|vestibule|foyer|lobby|walkway,0.66,10,T22,Y,half of fixtures
+stair,stair,0.69,10,W4,Y,all
+toilet,toilet|restroom|boys|girls|women|men|washroom,0.98,15,T22,N,1 if >100 sf
+storage,storage|supplies|closet|janitor|custodial,0.63,15,T22,N,0
+mechanical,mechanical|mech|riser|sprinkler|boiler|pump,0.95,15,S4,N,0
+electrical,electrical|elec|data|telecom|idf|mdf|server,0.95,15,S4,N,1
+gym,gym|gymnasium|multipurpose,1.20,50,HB,N,25%
+dining,dining|cafeteria|cafe,0.65,30,T24,N,25%

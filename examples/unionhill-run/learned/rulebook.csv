@@ -1,0 +1,18 @@
+room_type,category,n_rooms,fixture_type,count_rule,fixed_count,sf_per_fixture,ft_per_fixture,w_per_sf_median,w_per_sf_range,area_range_sf,em_share,rooms_with_em,em_override,exit_signs_seen,confidence,rooms,engineer_note
+classroom,classroom,4,LG72,per_sf,,90.5,,0.6,0.59-0.64,680-728,0.0,0/4,2,0,HIGH,116 117 118 119,F1 classrooms are storm-shelter rooms on inverter EM; F2 is not shelter -> battery EM like non-shelter rooms 102-104 (~1 per 300-380 sf)
+classroom-small,classroom,2,LG72,per_sf,,94.6,,0.57,0.57-0.57,376-381,0.25,2/2,,0,MED,103 104,
+closet,storage,1,LG48,fixed,1,30.0,,1.4,1.40-1.40,30-30,0.0,0/1,,0,LOW (n=1),106,
+corridor,corridor,5,LG48,per_ft,,77.5,8.5,0.54,0.35-0.90,120-620,0.18,3/5,,8,HIGH,100 112N 112E 120 RB7,
+data,electrical,1,L4,fixed,1,30.0,,1.53,1.53-1.53,30-30,0.0,0/1,,0,LOW (n=1),108,
+electrical,electrical,2,L4,per_sf,,129.5,,0.51,0.23-0.79,116-201,0.33,1/2,,0,MED,121 110,
+janitor,storage,2,LG48,fixed,1,58.0,,0.75,0.61-0.89,47-69,0.0,0/2,,0,MED,109 RB6,
+mechanical,mechanical,5,L4,fixed,1,60.0,,0.77,0.77-1.15,40-60,0.0,0/5,,0,HIGH,102A 103A 114 116A 117A,
+riser,mechanical,1,L4,fixed,1,30.0,,1.53,1.53-1.53,30-30,0.0,0/1,,0,LOW (n=1),122,
+staff toilet,office,1,LG48,fixed,1,90.0,,0.47,0.47-0.47,90-90,0.0,0/1,,0,LOW (n=1),115,
+stair,stair,2,SL1,per_sf,,100.0,,0.68,0.68-0.68,200-200,0.5,1/2,2,2,MED,STA STB,SL1 has integral battery: every stair fixture is EM
+storage,storage,1,LG48,per_sf,,71.7,,0.59,0.59-0.59,430-430,0.17,1/1,,0,LOW (n=1),RB2,
+supplies,storage,6,LG48,fixed,1,45.0,,0.93,0.93-0.93,45-45,0.0,0/6,,0,HIGH,103B 104A 116B 117B 118A 119A,
+toilet,toilet,4,LG48,per_sf,,57.7,,0.75,0.63-1.08,155-200,0.21,2/4,1,0,HIGH,105 107 RB4 RB5,105/107 are shelter rooms; use non-shelter RB4/RB5 battery EM
+vestibule,corridor,2,LG48,fixed,1,80.0,,0.53,0.53-0.53,80-80,1.0,2/2,,2,MED,111 113,
+walkway,corridor,1,LG48,per_ft,,90.0,10.0,0.47,0.47-0.47,900-900,0.4,1/1,,1,LOW (n=1),123,
+workroom,office,1,LG72,per_sf,,82.9,,0.65,0.65-0.65,580-580,0.29,1/1,,0,LOW (n=1),102,

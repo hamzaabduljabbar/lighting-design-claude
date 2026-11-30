@@ -1,0 +1,17 @@
+{
+ "rooms": 32,
+ "area_sf": 8354,
+ "fixtures": 100,
+ "by_type": {
+  "LG72": 54,
+  "LG48": 33,
+  "L4": 9,
+  "SL1": 4
+ },
+ "exit_signs": 4,
+ "emergency": 25,
+ "watts": 5000,
+ "w_per_sf": 0.599,
+ "ashrae_allow_w": 8771,
+ "dxf_ok": true
+}

@@ -1,0 +1,51 @@
+room_id,topic,owner_rule,learned_rule,textbook_procedure,chosen,why
+200,emergency,,2 EM,>= 3 EM for 1 fc avg (NFPA 101 7.9),3 EM,life safety minimum beats learned share
+207,count,"15 fc, <= 0.45 W/sf",4 LG48,"4 T22 for 10 fc (IES, lumen method)",3 LG48,owner fc target / W/sf cap
+205,count,"20 fc, <= 0.6 W/sf",3 LG48,"3 T22 for 15 fc (IES, lumen method)",2 LG48,owner fc target / W/sf cap
+203,count,"20 fc, <= 0.6 W/sf",3 LG48,"3 T22 for 15 fc (IES, lumen method)",2 LG48,owner fc target / W/sf cap
+201,fixture type,L4G,1 LG48,"1 T22 for 15 fc (IES, lumen method)",2 L4G,owner standard wins; count rescaled to keep lumens
+201,count,"15 fc, <= 0.4 W/sf",2 L4G,"1 T22 for 15 fc (IES, lumen method)",1 L4G,owner fc target / W/sf cap
+204,fixture type,L4G,2 LG48,"2 T22 for 15 fc (IES, lumen method)",5 L4G,owner standard wins; count rescaled to keep lumens
+204,count,"15 fc, <= 0.4 W/sf",5 L4G,"2 T22 for 15 fc (IES, lumen method)",2 L4G,owner fc target / W/sf cap
+210A,fixture type,L4G,1 LG48,"1 T22 for 15 fc (IES, lumen method)",2 L4G,owner standard wins; count rescaled to keep lumens
+210A,count,"15 fc, <= 0.4 W/sf",2 L4G,"1 T22 for 15 fc (IES, lumen method)",1 L4G,owner fc target / W/sf cap
+211A,fixture type,L4G,1 LG48,"1 T22 for 15 fc (IES, lumen method)",2 L4G,owner standard wins; count rescaled to keep lumens
+211A,count,"15 fc, <= 0.4 W/sf",2 L4G,"1 T22 for 15 fc (IES, lumen method)",1 L4G,owner fc target / W/sf cap
+212B,fixture type,L4G,1 LG48,"1 T22 for 15 fc (IES, lumen method)",2 L4G,owner standard wins; count rescaled to keep lumens
+212B,count,"15 fc, <= 0.4 W/sf",2 L4G,"1 T22 for 15 fc (IES, lumen method)",1 L4G,owner fc target / W/sf cap
+213B,fixture type,L4G,1 LG48,"1 T22 for 15 fc (IES, lumen method)",2 L4G,owner standard wins; count rescaled to keep lumens
+213B,count,"15 fc, <= 0.4 W/sf",2 L4G,"1 T22 for 15 fc (IES, lumen method)",1 L4G,owner fc target / W/sf cap
+214A,fixture type,L4G,1 LG48,"1 T22 for 15 fc (IES, lumen method)",2 L4G,owner standard wins; count rescaled to keep lumens
+214A,count,"15 fc, <= 0.4 W/sf",2 L4G,"1 T22 for 15 fc (IES, lumen method)",1 L4G,owner fc target / W/sf cap
+215A,fixture type,L4G,1 LG48,"1 T22 for 15 fc (IES, lumen method)",2 L4G,owner standard wins; count rescaled to keep lumens
+215A,count,"15 fc, <= 0.4 W/sf",2 L4G,"1 T22 for 15 fc (IES, lumen method)",1 L4G,owner fc target / W/sf cap
+204A,fixture type,L4VT,1 L4,"1 S2 for 15 fc (IES, lumen method)",2 L4VT,owner standard wins; count rescaled to keep lumens
+204A,count,"30 fc, <= 0.4 W/sf",2 L4VT,"1 S2 for 15 fc (IES, lumen method)",1 L4VT,owner fc target / W/sf cap
+204A,emergency,min 1 EM,0 EM,,1 EM,owner minimum
+209,fixture type,L4VT,1 L4,"1 S4 for 15 fc (IES, lumen method)",2 L4VT,owner standard wins; count rescaled to keep lumens
+209,count,"30 fc, <= 0.4 W/sf",2 L4VT,"1 S4 for 15 fc (IES, lumen method)",1 L4VT,owner fc target / W/sf cap
+209,emergency,min 1 EM,0 EM,,1 EM,owner minimum
+216,fixture type,L4VT,1 L4,"1 S2 for 15 fc (IES, lumen method)",2 L4VT,owner standard wins; count rescaled to keep lumens
+216,count,"30 fc, <= 0.4 W/sf",2 L4VT,"1 S2 for 15 fc (IES, lumen method)",1 L4VT,owner fc target / W/sf cap
+216,emergency,min 1 EM,0 EM,,1 EM,owner minimum
+213A,fixture type,L4VT,1 L4,"1 S4 for 15 fc (IES, lumen method)",2 L4VT,owner standard wins; count rescaled to keep lumens
+213A,count,"30 fc, <= 0.4 W/sf",2 L4VT,"1 S4 for 15 fc (IES, lumen method)",1 L4VT,owner fc target / W/sf cap
+213A,emergency,min 1 EM,0 EM,,1 EM,owner minimum
+212A,fixture type,L4VT,1 L4,"1 S4 for 15 fc (IES, lumen method)",2 L4VT,owner standard wins; count rescaled to keep lumens
+212A,count,"30 fc, <= 0.4 W/sf",2 L4VT,"1 S4 for 15 fc (IES, lumen method)",1 L4VT,owner fc target / W/sf cap
+212A,emergency,min 1 EM,0 EM,,1 EM,owner minimum
+208C,fixture type,L4VT,1 L4,"2 S2 for 15 fc (IES, lumen method)",2 L4VT,owner standard wins; count rescaled to keep lumens
+208C,count,"30 fc, <= 0.4 W/sf",2 L4VT,"2 S2 for 15 fc (IES, lumen method)",1 L4VT,owner fc target / W/sf cap
+208C,emergency,min 1 EM,0 EM,,1 EM,owner minimum
+206,fixture type,L4VT,1 L4,"1 S2 for 15 fc (IES, lumen method)",2 L4VT,owner standard wins; count rescaled to keep lumens
+206,count,"30 fc, <= 0.4 W/sf",2 L4VT,"1 S2 for 15 fc (IES, lumen method)",1 L4VT,owner fc target / W/sf cap
+206,emergency,min 1 EM,0 EM,,1 EM,owner minimum
+208B,fixture type,L4VT,1 L4,"1 S4 for 15 fc (IES, lumen method)",2 L4VT,owner standard wins; count rescaled to keep lumens
+208B,count,"30 fc, <= 0.4 W/sf",2 L4VT,"1 S4 for 15 fc (IES, lumen method)",1 L4VT,owner fc target / W/sf cap
+208A,fixture type,L4VT,1 L4,"1 S2 for 15 fc (IES, lumen method)",2 L4VT,owner standard wins; count rescaled to keep lumens
+208A,count,"30 fc, <= 0.4 W/sf",2 L4VT,"1 S2 for 15 fc (IES, lumen method)",1 L4VT,owner fc target / W/sf cap
+208A,emergency,min 1 EM,0 EM,,1 EM,owner minimum
+STA,fixture type,W1,2 SL1,"3 W4 for 10 fc (IES, lumen method)",4 W1,owner standard wins; count rescaled to keep lumens
+STA,count,"15 fc, <= 0.6 W/sf",4 W1,"3 W4 for 10 fc (IES, lumen method)",3 W1,owner fc target / W/sf cap
+STB,fixture type,W1,2 SL1,"3 W4 for 10 fc (IES, lumen method)",4 W1,owner standard wins; count rescaled to keep lumens
+STB,count,"15 fc, <= 0.6 W/sf",4 W1,"3 W4 for 10 fc (IES, lumen method)",3 W1,owner fc target / W/sf cap

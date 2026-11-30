@@ -1,0 +1,9 @@
+room_type,target_fc,max_w_sf,fixture_type,em_min,source
+classroom,50,0.70,,1,26 50 00 s2 + s4 (2x4 troffer/flat panel; 1 EM per classroom)
+office,40,0.70,,,26 50 00 s2
+corridor,15,0.45,,,26 50 00 s2 (2x4 troffer 8 ft o.c. or 1x4 wrap)
+stair,15,0.60,W1,,26 50 00 s2 (surface wrap w/ integral bi-level sensor)
+toilet,20,0.60,,1,26 50 00 s2 + s4
+storage,15,0.40,L4G,,26 50 00 s2 (4 ft strip w/ wire guard)
+mechanical,30,0.40,L4VT,1,26 50 00 s2 + s4 (vapor-tight strip; 1 EM)
+electrical,30,0.40,L4VT,1,26 50 00 s2 + s4

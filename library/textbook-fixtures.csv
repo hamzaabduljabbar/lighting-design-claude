@@ -1,0 +1,10 @@
+type,description,mounting,lumens,watts,length_ft,width_ft
+LP,"4 ft direct/indirect LED linear pendant, 4000 lm, 4000K (generic)",Pendant,4000,32,4,0.5
+T24,"2x4 recessed LED troffer, 4000 lm, 4000K (generic)",Recessed lay-in,4000,32,4,2
+T22,"2x2 recessed LED troffer, 3000 lm, 4000K (generic)",Recessed lay-in,3000,24,2,2
+W4,"4 ft surface LED wrap, 3000 lm, 4000K (generic)",Surface,3000,25,4,0.5
+S4,"4 ft LED strip, 4000 lm, 4000K (generic)",Surface,4000,30,4,0.5
+S2,"2 ft LED strip, 2000 lm, 4000K (generic)",Surface,2000,15,2,0.5
+HB,"LED high-bay, 18000 lm (generic)",Pendant,18000,130,2,2
+XA,"Single-face LED exit sign, battery (generic)",Ceiling/wall,0,3,1.5,0.6
+XB,"Double-face LED exit sign, battery (generic)",Ceiling,0,3,1.5,0.6

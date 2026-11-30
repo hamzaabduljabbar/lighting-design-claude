@@ -1,0 +1,4 @@
+type,description,mounting,lumens,watts,length_ft,width_ft,source
+W1,"1x4 surface wrap, integral bi-level sensor + battery (ASSUMED data)",Surface,4000,32,4,1,owner std - data assumed
+L4G,"4 ft LED strip with wire guard (ASSUMED data)",Surface,2000,16,4,0.5,owner std - data assumed
+L4VT,"4 ft vapor-tight LED strip (ASSUMED data)",Surface,3000,22,4,0.5,owner std - data assumed

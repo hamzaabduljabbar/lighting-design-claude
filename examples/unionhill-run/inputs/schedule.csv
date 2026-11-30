@@ -1,0 +1,7 @@
+type,description,mounting,lumens,watts,length_ft,width_ft,source
+LG72,"2x4 recessed edge-lit LED flat panel, 7200 lm, 4000K",Recessed lay-in,7200,54,4,2,E5.1 p81
+LG48,"2x4 recessed edge-lit LED flat panel, 4800 lm, 4000K",Recessed lay-in,4800,42,4,2,E5.1 p81
+L4,"4 ft surface linear LED strip, 5200 lm, 4000K",Surface,5200,46,4,0.5,E5.1 p81
+SL1,"Wall stairwell LED, 7200 lm, integral occ sensor + battery",Wall,7200,68,1.5,0.6,E5.1 p81
+XA,"Single-face LED exit sign, self-contained battery",Ceiling/wall,0,3,1.5,0.6,E5.1 p81
+XB,"Double-face LED exit sign, self-contained battery",Ceiling,0,3,1.5,0.6,E5.1 p81
