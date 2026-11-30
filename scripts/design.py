@@ -3,10 +3,11 @@ Precedence: owner rules > learned rulebook (approved) > textbook procedure (lume
 Checks every room: lumen method (calc fc), ASHRAE 90.1-2013 space-by-space LPD, NFPA 101 7.9 emergency
 (1 fc avg on egress in EM mode), exit signs per NFPA 101 7.10 (locations from exits.csv).
 Lighting only - no power, circuits, panels or conduit."""
-import math
+import math, re
 from common import rd, num, category, lpd_allow, cu_llf, PRE
 import os
 from common import LIB
+from orient import page_dir, relations, long_axis, window_axis, is_corner, corner_dir, building_axis
 
 TEXTBOOK_LABEL = "TEXTBOOK-ONLY: reasonable design + load estimate, not your engineer's style"
 
@@ -53,6 +54,9 @@ def design(rooms_path, sched, mode, rulebook=None, owner=None, exits=None, ppf=9
     rb_by_type = {r['room_type']: r for r in (rulebook or [])}
     own = {r['room_type'].lower(): r for r in (owner or [])}
     table, fixtures, conflicts, notes = [], [], [], []
+    bax = building_axis([(min(num(r['x0']), num(r['x1'])), min(num(r['y0']), num(r['y1'])),
+                          max(num(r['x0']), num(r['x1'])), max(num(r['y0']), num(r['y1'])))
+                         for r in rooms if all(r.get(k) for k in ('x0', 'y0', 'x1', 'y1'))])
 
     def C(room, topic, owner_v, rule_v, proc_v, chosen, why):
         conflicts.append(dict(room_id=room, topic=topic, owner_rule=owner_v, learned_rule=rule_v,
@@ -88,6 +92,7 @@ def design(rooms_path, sched, mode, rulebook=None, owner=None, exits=None, ppf=9
                 dev.append(f"no '{rtype}' rule learned; used '{rule['room_type']}' rule (same category {cat['category']})")
                 C(rid, 'rule gap', '', f"used {rule['room_type']}", proc_txt, f"{rule['room_type']} rule", 'nearest learned room type')
                 conf = 'LOW'
+        orule = rule  # row direction is learned even when the count rule stays on the procedure
         lowfb = None
         if rule and rule.get('use_rule', 'learned') == 'procedure':
             lowfb = rule
@@ -203,19 +208,34 @@ def design(rooms_path, sched, mode, rulebook=None, owner=None, exits=None, ppf=9
         chk = 'OK' if cfc >= lo else 'LOW'
         if rule and not o and (cfc < 0.6 * target or cfc > 1.8 * target):
             C(rid, 'illuminance', '', f'{n} {ftype} = {cfc} fc', proc_txt, f'{n} {ftype} (learned)', 'engineer style kept; differs from IES target - review')
+        # ---- row direction (learned > textbook: rows parallel to the window wall)
+        ori = dict(row_dir='', n_rows='', row_len_ft='', rows_vs_long='', rows_vs_window='', orient_source='n/a (non-directional fixture)', orient_conf='')
+        if has_rect and directional(fx) and cat['category'] != 'stair':
+            bx = tuple(num(rm[k_]) for k_ in ('x0', 'y0', 'x1', 'y1'))
+            ori = orient_room(n, bx, rm.get('window_side', ''), orule, fx, ppf, cat['category'],
+                              rm.get('window_sides', ''), bax)
+            if ori['orient_conf'] == 'LOW' and n >= 2:
+                dev.append('row direction: ' + ori['orient_source'])
+                C(rid, 'row direction', '', (f"{orule['room_type']}: {orule.get('rows_vs_window') or orule.get('rows_vs_long') or 'not measured'}" if orule else 'none'),
+                  'rows parallel to the window wall (daylight zones)', f"{ori['row_dir']} rows ({ori['rows_vs_window'] or ori['rows_vs_long']})",
+                  'no learned row direction for this room type - textbook fallback, LOW')
         table.append(dict(room_id=rid, name=name, room_type=rtype, category=cat['category'], area_sf=A,
                           area_src=rm.get('area_src', ''), fixture_type=ftype, n_fixtures=n,
                           linear_ft=round(n * num(fx.get('length_ft')), 1) if fx.get('mounting', '').lower().startswith(('surface', 'pendant')) else 0,
                           installed_w=round(W, 1), w_per_sf=round(W / A, 3), ashrae_901_2013_allow=allow,
                           lpd=('PASS' if W / A <= allow + 1e-9 else 'OVER (trade-off)'), target_fc=target, calc_fc=cfc,
-                          cu=cu, rcr=rcr, lumen_check=chk, emergency=em, em_reason=em_reason, nfpa_egress=nfpa, rule_source=src,
+                          cu=cu, rcr=rcr, lumen_check=chk, emergency=em, em_reason=em_reason, nfpa_egress=nfpa,
+                          **{k_: v_ for k_, v_ in ori.items() if not k_.startswith('_')}, rule_source=src,
                           deviations='; '.join(dev), confidence=conf, status=PRE))
         # ---- placement (page points)
         if has_rect:
             x0, y0, x1, y1 = (num(rm[k_]) for k_ in ('x0', 'y0', 'x1', 'y1'))
             x0, x1 = min(x0, x1), max(x0, x1)
             y0, y1 = min(y0, y1), max(y0, y1)
-            pts, rot = layout(n, x0, y0, x1, y1, cat['category'])
+            if ori.get('_pts'):
+                pts, rot = ori['_pts'], ori['_rot']
+            else:
+                pts, rot = layout(n, x0, y0, x1, y1, cat['category'])
             em_idx = spread(n, em)
             for i, (x, y) in enumerate(pts):
                 fixtures.append(dict(fixture_id=f'{rid}-{i + 1}', room_id=rid, type_tag=ftype, x_pt=round(x, 1), y_pt=round(y, 1),
@@ -252,6 +272,94 @@ def design(rooms_path, sched, mode, rulebook=None, owner=None, exits=None, ppf=9
                                reason='ESTIMATED: one sign at each stair - place from the life-safety plan (NFPA 101 7.10)', status=PRE))
         notes.append('No exits.csv: exit signs estimated at stairs only. Add exits.csv from the life-safety/egress plan.')
     return table, fixtures, ex, conflicts, notes, allfx
+
+
+def directional(fx):
+    return num(fx.get('length_ft')) >= 1.5 * max(num(fx.get('width_ft'), 1), 0.1)
+
+
+def _rel(rule, key):
+    v = (rule or {}).get(key, '') or ''
+    return v.split(' ')[0]
+
+
+def _agree(rule, key):
+    m = re.search(r'\((\d+)/(\d+)\)', (rule or {}).get(key, '') or '')
+    return int(m[1]) if m else 0
+
+
+def orient_room(n, box, window_side, rule, fx, ppf, catname, window_sides='', bax=''):
+    """Pick the row direction, row count and row length for one room, and place the fixtures in rows.
+    Learned rule (rows_vs_window when the room has a window side, else rows_vs_long) > textbook fallback."""
+    x0, x1 = sorted((box[0], box[2]))
+    y0, y1 = sorted((box[1], box[3]))
+    d, basis, conf, src = None, '', '', ''
+    cr = (rule or {}).get('corner_rows', '') or ''
+    if is_corner(window_sides) and cr:
+        rel = 'main facade' if 'main facade' in cr else 'end facade' if 'end facade' in cr else ''
+        d = corner_dir(rel, bax)
+        if d:
+            m_ = re.search(r'\((\d+)/(\d+)', cr)
+            conf = 'HIGH' if m_ and int(m_[1]) >= 2 and int(m_[1]) == int(m_[2]) else 'MED'
+            src = f"learned corner rooms ('{rule['room_type']}'): rows {cr} (windows {window_sides})"
+    if not d and rule and (rule.get('orient_conf') or 'none') != 'none':
+        # use the relation backed by more agreeing designed rooms; a tie goes to the window relation
+        kl, kw = _agree(rule, 'rows_vs_long'), _agree(rule, 'rows_vs_window')
+        first = [('', _rel(rule, 'rows_vs_window')), (_rel(rule, 'rows_vs_long'), '')]
+        if kl > kw:
+            first.reverse()
+        for vl_, vw_ in first:
+            d, basis = page_dir(vl_, vw_, (x0, y0, x1, y1), window_side)
+            if d:
+                break
+        if d:
+            conf = rule['orient_conf']
+            rel = _rel(rule, 'rows_vs_window') if basis == 'window' else _rel(rule, 'rows_vs_long')
+            src = (f"learned '{rule['room_type']}': rows {rel} {'the window wall' if rel == 'toward' else 'to the window wall'}" if basis == 'window'
+                   else f"learned '{rule['room_type']}': rows {rel} to the long axis") + f" ({rule['orient_conf']}, n={rule['orient_n']})"
+    if not d:
+        conf = 'LOW'
+        wa = window_axis(window_side)
+        la = long_axis(x0, y0, x1, y1)
+        if wa:
+            d, src = wa, 'textbook: rows parallel to the window wall (no learned row direction)'
+        else:
+            d = la if la != 'square' else ('H' if (x1 - x0) >= (y1 - y0) else 'V')
+            src = 'textbook: rows parallel to the long axis (no learned row direction, no window side given)'
+    along = ((x1 - x0) if d == 'H' else (y1 - y0)) / ppf
+    across = ((y1 - y0) if d == 'H' else (x1 - x0)) / ppf
+    sp = num((rule or {}).get('row_spacing_ft'))
+    if catname == 'corridor' and d == ('H' if (x1 - x0) >= (y1 - y0) else 'V'):
+        k = 1  # along a corridor: one line
+    else:
+        k = max(1, round(across / (sp or 9.0)))
+    flen = num(fx.get('length_ft'), 4)
+    lin = fx.get('mounting', '').lower().startswith(('pendant', 'surface')) and num(fx.get('width_ft'), 1) <= 1
+    cover = num((rule or {}).get('row_cover'))
+    if lin:  # joined segments: a row may not be longer than the room allows -> more rows
+        fit = max(1, int(along * 0.95 // flen))
+        k = max(k, math.ceil(n / fit))
+    k = min(k, n)
+    per = [n // k + (1 if i < n % k else 0) for i in range(k)]
+    pts = []
+    for j, m in enumerate(per):
+        c = (j + 0.5) / k
+        if lin:  # continuous row of joined segments, centred
+            span = min(m * flen, along * 0.95)
+            starts = [(along - span) / 2 + span * (i + 0.5) / m for i in range(m)]
+        else:
+            span = along * (cover if 0 < cover <= 1 else 1.0)
+            span = max(span, min(along * 0.95, m * flen * 1.25))  # never overlap fixtures
+            starts = [(along - span) / 2 + span * (i + 0.5) / m for i in range(m)]
+        for a in starts:
+            if d == 'H':
+                pts.append((x0 + a * ppf, y0 + c * (y1 - y0)))
+            else:
+                pts.append((x0 + c * (x1 - x0), y0 + a * ppf))
+    _, vl, vw = relations(d, (x0, y0, x1, y1), window_side)
+    rowlen = min(max(per) * flen, along * 0.95) if lin else span
+    return dict(row_dir=d, n_rows=k, row_len_ft=round(rowlen, 1), rows_vs_long=vl, rows_vs_window=vw,
+                orient_source=src, orient_conf=conf, _pts=pts, _rot=0 if d == 'H' else 90)
 
 
 def spread(n, k):

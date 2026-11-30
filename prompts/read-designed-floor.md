@@ -5,7 +5,13 @@ You have: `work/p<N>.png` + `-tile*.png` (designed lighting floor), `work/p<N>-c
 
 1. **Schedule first.** From the fixture schedule page write `schedule.csv`:
    `type,description,mounting,lumens,watts,length_ft,width_ft,source`. One row per type, exit signs included.
-   Lumens/watts must be read from the page; if a value is not on the sheet, write it and say ASSUMED in `source`.
+   Lumens/watts must be READ from the page, never assumed: after `render` (OCR runs automatically on outlined
+   schedules) run `run.py schedule --words work/p<sched>-words.csv [more pages] --out work --merge work/schedule.csv
+   --label <sheet>`. It reads lumens (or lumens per ft) from the description and watts (or W/ft) from the wattage
+   column and writes them into schedule.csv (per-ft values x the unit length). Check every MISSING row on a crop.
+   Only a value the sheet truly does not print may be ASSUMED (say so in `source`); `learn` refuses ASSUMED
+   lumens/watts unless `--allow-assumed`. (Bliss Hall: assuming BL1 = 600 lm/ft instead of the printed 800 put every
+   classroom 35% over.)
 2. **Map size classes to types.** Look at the candidates overlay: say which class is which schedule type
    (e.g. `C2 36x18 pt = 2x4 panel`). Classes that are not fixtures (door swings, columns, tags) are ignored.
    Use type tags printed beside fixtures to split classes that share a size (LG72 vs LG48).
@@ -24,6 +30,17 @@ You have: `work/p<N>.png` + `-tile*.png` (designed lighting floor), `work/p<N>-c
      though they are drawn unshaded - count them and say which note in `notes`. `exit_signs` = signs in that room.
    - `shelter` = Y if the room is in a storm-shelter/inverter zone (its EM is learned separately).
    - `notes`: anything that explains an odd room (storm shelter, inverter, sheet edge, partial count).
+   - **Row direction** (always, for linear / strip / 2x4 fixtures). Add `x0,y0,x1,y1` (room box in plan points),
+     `window_side` (N/S/E/W = the wall with windows as the page is displayed; blank if none), `window_sides` (every
+     window wall, e.g. `S E` for a corner room - corner rooms teach which window wall the rows run toward), `floor`
+     (when several floors are read) and run
+     `run.py orient --pdf <set> --page <designed> --rooms work/observations.csv --pt-per-ft 9 --out work`.
+     It measures from the vectors which way the fixture bodies run (`row_dir` H/V), `n_rows`, `row_len_ft`, and
+     `rows_vs_long` (parallel/perpendicular to the room's long axis, `square` if near square) and `rows_vs_window`
+     (parallel to the window wall / toward it). Check every room on a crop. Where the vectors are wrong or empty
+     (fixtures drawn as blocks/lines, background casework picked up) write the columns yourself from the crop and
+     set `orient_src=crop`. For 2x4 troffers in a grid, `row_dir` = the direction of their long side.
+     Do not skip this: count and W can match while every row runs the wrong way.
 4. Report totals per type and check them against the class counts. Differences must be explained before `learn`.
 Other-building insets (e.g. an existing building's restroom plan on the same sheet) may be included only if the
 same engineer designed them; mark `notes` = `inset`. Use `run.py crop --box x0,y0,x1,y1` (plan points) or

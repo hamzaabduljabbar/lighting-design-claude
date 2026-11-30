@@ -9,3 +9,4 @@ examples/unionhill-run/inputs/*.pdf
 examples/unionhill-run/*/preview.pdf
 examples/unionhill-run/owner-design/*.dxf
 examples/unionhill-run/textbook-design/*.dxf
+test-orient/
