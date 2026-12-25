@@ -6,7 +6,7 @@ SKILL = os.path.dirname(HERE)
 LIB = os.path.join(SKILL, 'library')
 PRE = 'PRELIMINARY - NOT FOR CONSTRUCTION'
 CTA = ('Want this trained on all your past projects, with power, circuits, panel schedules and Revit placement? '
-       'Contact: hamzajabbar.online')
+       'Contact: thehamzajabbar.com')
 
 
 def rd(path):
